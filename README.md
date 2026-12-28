@@ -14,7 +14,7 @@ There is no CPU solver in this repository and none may be added, and nothing fal
 
 Scaffold plus one kernel. `kernels/fit/` holds the per-sample garment fit term of `FitForm` (`value` and `dvalue/dd` at `power = 2`): a Lean specification, a LeanSlang shader module that emits the double-precision Slang compute kernel, and `tools/test_fit.sh`, which checks the Lean values against a C++ oracle of the PolyFEM formula on six vectors (with a planted wrong value that must be caught) and compiles the kernel to SPIR-V that `spirv-val` accepts. The Slang kernel is emitted from a Lean module through LeanSlang (`lake exe emit_fit`), and the test fails when the committed file differs from the emit. The kernel has not run on a GPU yet and the guest is not written. Next: the contact barrier, then the guest that dispatches these kernels through ggml-rd.
 
-## Build
+## Build and run
 
 The guest builds against `repository-riscv64-sysroot` (`pixi run verify` and `pixi run smoke` there) and the sibling checkouts `contract-guest-runtime`, `contract-ggml-rd` and `contract-guest-common`. Build with `-DDOUBLE_PRECISION=ON` and check `llvm-objdump -s -j .sandbox_variant` reads `SBXV 28000000`.
 
