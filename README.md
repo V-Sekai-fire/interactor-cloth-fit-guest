@@ -4,7 +4,7 @@ The cloth-fit stage as a godot-sandbox guest whose compute runs on the GPU: a ga
 
 ## What it is for
 
-It takes the SIGGRAPH 2025 garment-retargeting method (`sinew-mocap/solve`, `core/cloth-fit`, a trimmed PolyFEM fork) and rebuilds its solver as kernels authored in Lean, lowered through Slang to SPIR-V, and driven from a riscv64 guest through `contract-ggml-rd` and `contract-guest-runtime`.
+It takes the SIGGRAPH 2025 garment-retargeting method (`sinew-mocap/solve`, `core/cloth-fit`, a trimmed PolyFEM fork) and rebuilds its solver as kernels authored in Lean, lowered through Slang to SPIR-V, and driven from a riscv64 guest through `contract-ggml-rd` and `contract-runtime-guest`.
 
 ## No CPU path, no fallback
 
@@ -16,7 +16,7 @@ Scaffold plus one kernel. `kernels/fit/` holds the per-sample garment fit term o
 
 ## Build and run
 
-The guest builds against `repository-riscv64-sysroot` (`pixi run verify` and `pixi run smoke` there) and the sibling checkouts `contract-guest-runtime`, `contract-ggml-rd` and `contract-guest-common`. Build with `-DDOUBLE_PRECISION=ON` and check `llvm-objdump -s -j .sandbox_variant` reads `SBXV 28000000`.
+The guest builds against `repository-riscv64-sysroot` (`pixi run verify` and `pixi run smoke` there) and the sibling checkouts `contract-runtime-guest`, `contract-ggml-rd` and `contract-common-guest`. Build with `-DDOUBLE_PRECISION=ON` and check `llvm-objdump -s -j .sandbox_variant` reads `SBXV 28000000`.
 
 ## Check
 
